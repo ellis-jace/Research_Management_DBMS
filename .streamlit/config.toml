@@ -1,0 +1,10 @@
+[theme]
+base = "dark"
+primaryColor = "#70dfc9"
+textColor = "#e7ebfc"
+backgroundColor = "#11182a"
+secondaryBackgroundColor = "#25324b"
+[client]
+toolbarMode = "minimal"
+[server]
+address = "127.0.0.1"
