@@ -4,7 +4,7 @@
 
 # Database Design 
 
-The database consists of eight relations designed to comply with Third Normal Form (3NF). The relation schema allows for the storage of researcher, study, and participant data, along with experimental measures and their notes. 
+The database consists of eight relations designed to comply with Third Normal Form (3NF). The relational schema allows for the storage of researcher, study, and participant data, along with experimental measures and their notes. 
 
 ## Relational Schema
 
@@ -41,13 +41,13 @@ The additional application script provides an interactive user interface coverin
 ## Software Requirements
 
 - Python 3
-- MySQL Server
+- MySQL Server version 8.0.16 or newer
 - MySQL Workbench (Recommended)
 - Git (optional)
 
 ## Step 1: Obtain Source Code
 
-One option for optaining the code for the DBMS is cloning the git repository using:
+One option for obtaining the code for the DBMS is cloning the git repository using:
 
 ```
 git clone https://github.com/ellis-jace/Research_Registry_DBMS.git
@@ -64,7 +64,7 @@ First, establish a connection to MySQL Server through MySQL Workbench. Then, exe
 
 2. data.sql (optional)
 
-The first file creates the RESEARCH_DB schema and its corresponding fields. The second file provides sythetic data designed to present the functionality of the DBMS and its application. **These files should only be executed during the initial database setup.** 
+The first file creates the RESEARCH_DB schema and its corresponding relations. The second file provides synthetic data designed to present the functionality of the DBMS and its application. **These files should only be executed during the initial database setup.** 
 
 ## Step 3: Configure the Database Connection
 
@@ -100,7 +100,7 @@ python3 -m pip install -r requirements.txt
 
 ## Step 5: Launch the Application 
 
-If dependences install without error, run the following command:
+If dependencies install without error, run the following command:
 
 ```
 python3 -m streamlit run app.py
@@ -123,6 +123,6 @@ python3 -m streamlit run app.py
 
 # Development 
 
-MySQL Server and MySQL Workbench were unsed to create the SQL Schema structure and sythentic data input. 
+MySQL Server and MySQL Workbench were used to create the SQL Schema structure and synthentic data input. 
 
 Developed by Jace Ellis. Generative AI was used to develop an interactive user interface.

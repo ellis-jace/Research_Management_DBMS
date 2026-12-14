@@ -211,7 +211,7 @@ try:
 except ValueError as exc:
     st.warning(str(exc))
 except (FileNotFoundError, KeyError):
-    st.error("Check the [mysql] settings in .streamlit/secrets.toml and the required database columns. See README.md.")
+    st.error("Check the database configuration in database.py and ensure the database schema is correctly initialized. See README.md.")
 except (Error, sqlite3.Error) as exc:
     if getattr(exc, "errno", None) == 1048:
         st.error("The database rejected a missing value. Removing the last lead requires a nullable Lead_Researcher_ID.")
