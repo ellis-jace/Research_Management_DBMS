@@ -50,8 +50,8 @@ The additional application script provides an interactive user interface coverin
 One option for optaining the code for the DBMS is cloning the git repository using:
 
 ```
-git clone https://github.com/ellis-jace/Research_Management_DBMS.git
-cd Research_Management_DBMS
+git clone https://github.com/ellis-jace/Research_Registry_DBMS.git
+cd Research_Registry_DBMS
 ```
 
 Or, by downloading and extracting the repository as a ZIP file. 
