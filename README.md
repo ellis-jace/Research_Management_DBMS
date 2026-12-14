@@ -8,20 +8,21 @@ The database consists of eight relations designed to comply with Third Normal Fo
 
 ## Relational Schema
 
-![Relational Schema][docs/schema.png]
+![Relational Schema](docs/schema.png)
 
 [View full-resolution PDF](docs/schema.pdf)
 
 ## Functional Dependencies
 
 | Relation | Functional Dependency |
-| :--- | ---: |
-| RESEARCHER | Researcher_ID -> Name |
-| STUDY | Study_ID -> Title, Start_Date, End_Date, Lead_Researcher_ID, Measurement_Unit | 
-| STUDY_GROUP | (Study_ID, Group_ID) -> Treatment_Type |
-| PARTICIPANT | Participant_ID -> Study_ID, Group_ID, Name |
-| MEASUREMENT | (Participant_ID, Measurement_Type) -> Date, Value |
-| *Note: RESEARCHER_DEPARTMENT, RESEARCHER_STUDY, and MEASUREMENT_NOTES are omitted because they have no functional dependencies.*|
+| :--- | :--- |
+| `RESEARCHER` | Researcher_ID → Name |
+| `STUDY` | Study_ID → Title, Start_Date, End_Date, Lead_Researcher_ID, Measurement_Unit | 
+| `STUDY_GROUP` | (Study_ID, Group_ID) → Treatment_Type |
+| `PARTICIPANT` | Participant_ID → Study_ID, Group_ID, Name |
+| `MEASUREMENT` | (Participant_ID, Measurement_Type) → Date, Value |
+
+*Note: RESEARCHER_DEPARTMENT, RESEARCHER_STUDY, and MEASUREMENT_NOTES are omitted because they have no functional dependencies.*
 
 ## Normalization 
 
@@ -87,7 +88,7 @@ Ensure that Python 3 is installed and up to date on your device. Then, navigate 
 python3 -m pip install -r requirements.txt
 ```
 
-*This command installs the dependencies listed in the attached requirements.txt file.*
+*This command installs the dependencies listed in the attached* `requirements.txt` *file.*
 
 ## Step 5: Launch the Application 
 
@@ -99,7 +100,7 @@ python3 -m streamlit run app.py
 
 *This command runs the application python file, and should automatically open an interface in your default web browser.*
 
-** If this command does not automatically open a browser window, navigate to: http://localhost:8501 **
+**If this command does not automatically open a browser window, navigate to:** http://localhost:8501 
 
 # Implementation Assumptions
 
