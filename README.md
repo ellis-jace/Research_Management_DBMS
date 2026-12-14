@@ -22,11 +22,19 @@ The database consists of eight relations designed to comply with Third Normal Fo
 | `PARTICIPANT` | Participant_ID → Study_ID, Group_ID, Name |
 | `MEASUREMENT` | (Participant_ID, Measurement_Type) → Date, Value |
 
-*Note: RESEARCHER_DEPARTMENT, RESEARCHER_STUDY, and MEASUREMENT_NOTES are omitted because they have no functional dependencies.*
+*Note: RESEARCHER_DEPARTMENT, RESEARCHER_STUDY, and MEASUREMENT_NOTES are omitted because they consist entirely of attributes that form their composite primary keys.*
 
 ## Normalization 
 
 Each relation in the Research DBMS contains atomic attribute values, and all non-key attributes are fully dependent on their respective keys without partial or transitive dependencies. Also, every determinant of a nontrivial functional dependency is a superkey of its corresponding relation. 
+
+# Application Functionality 
+
+The additional application script provides an interactive user interface covering three main functions: 
+
+- **Add Pre-study Measurement:** Record a pre-study measurement for a participant while preventing duplicate entries and handling errors.
+- **Remove Researcher from Study:** Remove researcher-study associations while enforcing data integrity and logical constraints.
+- **Compare Group Results:** Compare participant counts, recorded measurement counts, and mean measurement values across one or more groups within a study.
 
 # Installation and Deployment 
 
@@ -78,7 +86,7 @@ def connect_db():
     )
 ```
 
-**Replace the password associated with your local MySQL account.**
+**Replace** `YOUR_PASSWORD` **with the password associated with your local MySQL account.**
 
 ## Step 4: Install Python Dependencies 
 
@@ -102,6 +110,8 @@ python3 -m streamlit run app.py
 
 **If this command does not automatically open a browser window, navigate to:** http://localhost:8501 
 
+**MySQL Server must remain running while the application is in use!**
+
 # Implementation Assumptions
 
 - Each participant belongs to one treatment group within one study. 
@@ -115,4 +125,4 @@ python3 -m streamlit run app.py
 
 MySQL Server and MySQL Workbench were unsed to create the SQL Schema structure and sythentic data input. 
 
-Developed by Jace Ellis.
+Developed by Jace Ellis. Generative AI was used to develop an interactive user interface.
