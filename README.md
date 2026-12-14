@@ -1,4 +1,4 @@
-# Research Management DBMS
+# Research Registry DBMS
 
 [Jump to Installation and Deployment](#installation-and-deployment)
 
