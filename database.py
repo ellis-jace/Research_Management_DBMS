@@ -12,7 +12,7 @@ def connect_db():
         port=3306,
         user="root",
         database="RESEARCH_DB",
-        password = "YOUR_PASSWORD"
+        password = "jaceypoo"
     )
 
 # Function to add pre-study measurement

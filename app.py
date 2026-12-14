@@ -1,4 +1,4 @@
-"""Local research database interface. Run with streamlit run app.py."""
+"""Local research database interface. Run with python3 -m streamlit run app.py."""
 from base64 import b64encode
 from contextlib import closing
 import sqlite3
@@ -13,6 +13,11 @@ import database as db
 st.set_page_config(page_title="Research Registry", page_icon="🏛️", layout="wide")
 st.html("""
 <style>
+/* Keep labels legible if the browser overrides the project theme. */
+.stApp h2, .stApp [data-testid="stWidgetLabel"] p,
+.st-key-results [data-testid="stMarkdownContainer"] > p {color:#e7ebfc!important}
+button[data-variant="segmented_control"] {background:#151f34!important;color:#e7ebfc!important;border-color:#40516a!important}
+button[data-variant="segmented_control"]:is([aria-checked="true"],:hover) {background:#19383e!important;color:#70dfc9!important;border-color:#70dfc9!important}
 .stApp {background:radial-gradient(ellipse at 10% 0%,#222948,transparent 55%),#0b1120}
 .block-container {max-width:1150px;padding-top:2.8rem;padding-bottom:3rem}
 [data-testid="stHeader"] {background:transparent;height:2.4rem}
@@ -172,28 +177,21 @@ def team(sid, lead, key):
 
 
 def main():
-    sample = st.session_state.setdefault("sample", True)
+    # The existing database module defaults to local records unless explicitly disabled.
+    st.session_state["sample"] = False
     registry_header()
     study_col, settings = st.columns([4,1], vertical_alignment="bottom")
-    with settings.popover("Sample data" if sample else "Live MySQL", icon=":material/database:", width="stretch"):
-        st.toggle("Use sample data", key="sample")
-        if sample:
-            st.caption("Changes last for this browser session.")
-            if st.button("Reset sample data"):
-                st.session_state.clear()
-                st.rerun()
-        else:
-            st.caption("Saved changes affect MySQL immediately.")
-        st.button("Refresh data")
+    settings.button("Refresh data", icon=":material/refresh:", width="stretch",
+                    help="Reload records from MySQL. Saved changes take effect immediately.")
     if "notice" in st.session_state:
         st.success(st.session_state.pop("notice"))
     studies = {s["Study_ID"]:s for s in rows("SELECT * FROM STUDY ORDER BY Study_ID")}
     if not studies:
         st.info("No studies were found.")
         return
-    sid = study_col.selectbox("Study", studies.keys(), key=f"study{sample}",
+    sid = study_col.selectbox("Study", studies.keys(), key="study",
                               format_func=lambda i:f"{i}  ·  {studies[i].get('Title') or 'Study'}")
-    key = f"{sample}_{sid}_"
+    key = f"study_{sid}_"
     actions = ["Compare groups", "Record measurement", "Manage researchers"]
     action = st.segmented_control("Workspace", actions, default=actions[0], label_visibility="collapsed",
                                   width="stretch")
